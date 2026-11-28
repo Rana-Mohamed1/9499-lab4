@@ -29,8 +29,8 @@ void producerLog (const char* commodity_name,const char* message ){
     clock_gettime(CLOCK_REALTIME, &t);
     struct tm* time = localtime(&t.tv_sec);
     char time_buffer[25];
-    strftime(time_buffer, sizeof(time_buffer), "%m/%d/%Y %H:%M:%S", time);
-    fprintf(stderr, "[%s.%03ld] %s: %s\n", time_buffer, t.tv_nsec / 1000000, commodity_name, message);
+    strftime(time_buffer, sizeof(time_buffer), "%Y/%m/%d %H:%M:%S", time);
+    fprintf(stderr, "%s %s: %s\n", time_buffer, commodity_name, message);
 }
 int main(int argc, char* argv[]) {
     if (argc != 6) {
